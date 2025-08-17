@@ -1,12 +1,13 @@
-from PIL import Image
+from PIL import Image, ImageFilter
 import os
 
-size_300 = (300,300)
+image1 = Image.open('tiger.jpg')
 
-for f in os.listdir('.'):
-    if f.endswith('.jpg'):
-        i = Image.open(f)
-        fn, fext = os.path.splitext(f)
+# rotating images
+image1.rotate(90).save("roated_tiger.jpg")
 
-        i.thumbnail(size_300)
-        i.save(f'resized/{fn}_300{fext}')
+# coverting to bw 
+image1.convert(mode='L').save('blaced_tiger.jpg')
+
+# blurring images
+image1.filter(ImageFilter.GaussianBlur(15)).save('blurred_tiger.jpg')
