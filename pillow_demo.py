@@ -1,5 +1,8 @@
 from PIL import Image
+import os
 
-image1 = Image.open('nature.webp')
-
-image1.save('nature.jpg')
+for f in os.listdir('.'):
+    if f.endswith('.jpg'):
+        i = Image.open(f)
+        fn, fext = os.path.splitext(f)
+        i.save('pngs/{}.png'.format(fn))
